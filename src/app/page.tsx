@@ -240,4 +240,40 @@ export default function IdeaVaultSlides() {
                 />
               </label>
               <label className="block text-sm">
-                Inflation Rate: <strong>{simRate}%</strong>
+Inflation Rate: {simRate}%
+<input
+type="range"
+min={1}
+max={25}
+value={simRate}
+onChange={(e) => setSimRate(Number(e.target.value))}
+className="w-full mt-1"
+/>
+Days + Boosts: {simPeriods}
+Projected Inflated Valuation
+₹{simResult}
+
+
+
+)}
+{slide === 5 && (
+
+SLIDE 6 OF 6 • HOW IT WORKS
+Vault Inflation Mechanics
+• Every day an idea stays locked in the vault, its valuation grows by its inflation rate.
+• Clicking + Inflate Value adds an instant compounding period to that idea.
+Value = Base × (1 + Rate/100)^(Days + Boosts)
+)}
+<button
+onClick={() => setSlide((s) => Math.max(0, s - 1))}
+disabled={slide === 0}
+className="px-4 py-2 border rounded-lg disabled:opacity-40"
+>
+← Previous
+
+Slide {slide + 1} of 6 (Use ← → arrow keys)
+<button
+onClick={() => setSlide((s) => Math.min(5, s + 1))}
+disabled={slide === 5}
+className="px-4 py-2 bg-black text-white rounded-lg disabled:opacity-40"
+>
